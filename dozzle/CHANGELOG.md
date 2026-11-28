@@ -6,6 +6,51 @@ A copy also lives at the repository root: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
+## 0.3.27 - 2026-11-28
+
+- **Dozzle binary:** upgraded from `v11.4.3` → `v11.5.0` (upstream release).
+  <!-- auto-genere depuis les notes de release GitHub (v11.5.0), a relire/nettoyer -->
+  - **Features:**
+    - **cloud**:
+      - Draw the assistant&#39;s pictures in the chat pane
+      - Resume log streaming where Cloud&#39;s stored lines end after a reconnect
+      - Show every chat progress step in the viewer&#39;s language
+      - Draw a container&#39;s CPU over time in the chat pane
+      - Read per-host metrics back from Cloud
+      - Open the cloud panels in the drawer
+      - Ask Dozzle from every page
+      - Every host&#39;s history in the metrics tab
+      - Findings API for the containers on screen
+      - The rail is the drawer&#39;s edge, with findings, alert history and the account in it
+      - The alerts panel as one timeline with a frequency chart
+      - Show deploys in the alerts timeline, outside ones included
+    - **i18n**:
+      - Add Japanese translation
+    - **icons**:
+      - Add icons for arcane
+    - **updates**:
+      - Neutral look for updates Dozzle Cloud does not judge
+  - **Bug Fixes:**
+    - **cloud**:
+      - Keep the chat composer focused after an answer
+      - Don&#39;t draw a CPU picture that came without its series
+      - Review fixes since v11.4.3
+    - **deps**:
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+    - **swarm**:
+      - Don&#39;t start or restart a swarm task container
+    - **ui**:
+      - Layout fixes for the iPhone Duo and other narrow desktops
+      - Show the host in the container dropdown when names collide
+    - **update**:
+      - Keep a pinned MAC beside a static IP when recreating
+      - Drop Podman&#39;s zero memory swappiness when recreating a container
+    - **updates**:
+      - Keep the host name on rows while an update runs
+
+---
+
 ## 0.3.26 - 2026-11-17
 
 - **Dozzle binary:** upgraded from `v11.4.0` → `v11.4.3` (upstream release).
