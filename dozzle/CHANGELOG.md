@@ -6,6 +6,98 @@ A copy also lives at the repository root: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
+## 0.3.28 - 2026-12-03
+
+- **Dozzle binary:** upgraded from `v11.5.0` → `v11.6.0` (upstream release).
+  <!-- auto-genere depuis les notes de release GitHub (v11.6.0), a relire/nettoyer -->
+  - **Highlights:**
+    - *Removed containers keep their logs.** A removed container now stays in the sidebar for 24 hours (with Show all containers on), with how it ended: exit code or out of memory. With Dozzle Cloud linked, opening it shows its logs read-only at the same URL it had, with download, copy and older pages as you scroll up. It survives a Dozzle restart, and redeploys don't leave ghost rows.
+    - *Dozzle Cloud for iPhone is in public beta.** No waitlist anymore. Open https://cloud.dozzle.dev/ios on your iPhone to install it from TestFlight. Push alerts with Restart and Mute on them, live logs, findings, updates with roll back, and Ask Dozzle Cloud.
+    - *Readable log lines.** Settings > Logs has two new options, both off by default: a Readable line style that leads JSON lines with their message and shows requests as `POST /api/orders 201 35ms`, and folding of repeated lines into one row with ×N.
+    - Also: filter the sidebar, scale a Swarm service from its merged view, one icon rail on desktop, OIDC goes straight to the provider, Hindi.
+    - Full write-up: https://dozzle.dev/guide/whats-new
+  - **Upgrading:**
+    - Without an auth provider, the shell only answers on an IP, `localhost`, a single-label name or a local TLD (`.local`, `.lan`, `.home.arpa`, `.internal`). A no-auth install behind a public domain needs Dozzle's own auth to get the shell back.
+    - Scripts that `curl -X POST` an action route need `-H 'Content-Type: application/json'` now, or they get 415.
+    - OIDC skips the login page. `/login?direct=1` still reaches it.
+    - With `--base`, pprof moves to `<base>/debug/pprof`.
+    - --
+  - **Features:**
+    - Readable line style and folding repeated lines
+    - **auth**:
+      - Skip the login page under oidc and go straight to the provider
+    - **cloud**:
+      - Draw network and host usage in the chat pane
+      - Send a persisted install id to Dozzle Cloud
+      - Open a removed container&#39;s logs from Dozzle Cloud
+    - **i18n**:
+      - Add Hindi translation
+    - **icons**:
+      - Fix dark/light variants
+      - Alias getarcaneapp to the arcane icon
+      - Add more distro icons
+      - Yet another batch of icons
+      - Add icon for rutorrent
+    - **logparse**:
+      - Map Monolog numeric levels
+    - **nav**:
+      - Filter the sidebar list
+    - **swarm**:
+      - Scale a replicated service from its merged view
+    - **ui**:
+      - Make the right rail the app&#39;s icon nav on desktop
+  - **Bug Fixes:**
+    - Drop removed Podman containers and follow a container after an update
+    - Respect &quot;Show stopped containers&quot; setting in Swarm stacks, services and groups
+    - Keep stats, listings and notification sends bounded under load
+    - **agent**:
+      - Reopen agent streams after they drop, stop stale stats streams
+    - **cloud**:
+      - Put the time on the chat&#39;s cpu and memory charts
+      - Redial agents and swarm peers when cloud settings change
+      - Clear in the assistant pane starts a new thread in Dozzle Cloud
+    - **deps**:
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+    - **i18n**:
+      - Add missing setup cloud keys and drop stale updates-* keys
+    - **icons**:
+      - Make container icon decorative so it doesn&#39;t change link names
+    - **imagecheck**:
+      - Run the shared digest lookup detached from the first caller
+    - **logs**:
+      - Keep the reader&#39;s place and keep loading older lines
+      - Keep the reader&#39;s place when folding redraws the top row
+      - Stop loading older lines forever when repeats are folded
+    - **notifications**:
+      - Stop config saves from losing rules and webhooks
+      - Keep a webhook that fails validation instead of dropping it
+      - Block every NAT64 well-known prefix length in the webhook guard
+    - **security**:
+      - Block IPv4-translated and ISATAP addresses in webhook SSRF guard
+    - **swarm**:
+      - Drop peers that left the service and stop them starving remote agents
+      - Don&#39;t exit when the tasks.&lt;service&gt; lookup fails
+    - **ui**:
+      - Keep settings refs live across tabs, fix cloud search highlight escaping
+      - Keep hover menus open after a tap on touchscreens
+      - Show Ctrl instead of ⌘ off a Mac in every shortcut hint
+    - **update**:
+      - Keep the SELinux level when Podman recreates a container
+      - Keep a Podman --cpus limit and refuse containers in a pod
+    - **web**:
+      - Http hardening (JSON-only writes, self-update filter, pprof auth, login timing)
+      - Require JSON on body-less write routes
+      - Refuse the shell on a hostname when there is no login
+      - Record the setup window so a restart cannot reopen it
+
+---
+
 ## 0.3.27 - 2026-11-28
 
 - **Dozzle binary:** upgraded from `v11.4.3` → `v11.5.0` (upstream release).
