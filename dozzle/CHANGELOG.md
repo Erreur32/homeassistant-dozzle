@@ -6,6 +6,48 @@ A copy also lives at the repository root: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
+## 0.3.29 - 2026-12-05
+
+- **Dozzle binary:** upgraded from `v11.6.0` → `v11.6.1` (upstream release).
+  <!-- auto-genere depuis les notes de release GitHub (v11.6.1), a relire/nettoyer -->
+  - **Features:**
+    - Log which user ran a container action
+    - Hide hosts a filtered user has no containers on
+    - **auth**:
+      - Cleanup role to gate host clean up separately from actions
+    - **i18n**:
+      - Add Arabic translation
+      - Right-to-left layout for Arabic
+      - Add Persian (Farsi) translation, center wordmark under RTL
+    - **nav**:
+      - Pin hosts and host groups
+    - **web**:
+      - Allow the no-auth shell on .ts.net and listed hosts
+  - **Bug Fixes:**
+    - Include host names in log ZIPs for containers with the same name
+    - Send cloud metrics for containers removed within one stats window
+    - **cloud**:
+      - Removed and stopped containers read like live ones
+    - **deps**:
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+    - **nav**:
+      - Keep container pins across redeploys
+    - **notifications**:
+      - Normalize CPU in the metric alert preview
+    - **profile**:
+      - Persist collapsed host groups
+    - **ui**:
+      - Keep surrounding whitespace in Find similar for JSON fields
+      - Load older logs on a filtered view of a quiet container
+      - Use one icon per action across the app
+    - **web**:
+      - Follow-ups to filtered-user hosts
+
+---
+
 ## 0.3.28 - 2026-12-03
 
 - **Dozzle binary:** upgraded from `v11.5.0` → `v11.6.0` (upstream release).
