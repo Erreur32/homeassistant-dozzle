@@ -1,4 +1,4 @@
-release: v0.3.29
+release: v0.3.30
 
-- App version 0.3.29
-- Dozzle binary: v11.6.0 → v11.6.1
+- App version 0.3.30
+- Dozzle binary: v11.6.1 → v11.6.2

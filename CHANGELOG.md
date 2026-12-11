@@ -6,6 +6,32 @@ A copy also lives at the repository root: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
+## 0.3.30 - 2026-12-11
+
+- **Dozzle binary:** upgraded from `v11.6.1` → `v11.6.2` (upstream release).
+  <!-- auto-genere depuis les notes de release GitHub (v11.6.2), a relire/nettoyer -->
+  - **Features:**
+    - **auth**:
+      - Action_filters to limit where a user&#39;s actions apply
+    - **cloud**:
+      - Let the Cloud chat change and delete alert rules
+      - Show a Hosts meter when Dozzle Cloud caps covered hosts
+    - **nav**:
+      - Show stopped containers toggle in the Services menu
+    - **show**:
+      - Support hostname in /show
+    - **ui**:
+      - Confirm before stopping or restarting a single container
+  - **Bug Fixes:**
+    - **cloud**:
+      - A hub no longer streams its agents&#39; logs and stats to Dozzle Cloud
+    - **deps**:
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+
+---
+
 ## 0.3.29 - 2026-12-05
 
 - **Dozzle binary:** upgraded from `v11.6.0` → `v11.6.1` (upstream release).
