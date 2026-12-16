@@ -6,6 +6,29 @@ A copy also lives at the repository root: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
+## 0.3.32 - 2026-12-16
+
+- **Dozzle binary:** upgraded from `v11.6.2` → `v11.6.3` (upstream release).
+  <!-- auto-genere depuis les notes de release GitHub (v11.6.3), a relire/nettoyer -->
+  - **Features:**
+    - **icons**:
+      - Add icons for sftpgo
+      - Add icons for more services
+    - **ui**:
+      - Squircle corners everywhere
+    - **updates**:
+      - Wait for slow healthchecks during updates
+  - **Bug Fixes:**
+    - **deps**:
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+    - **notifications**:
+      - Copy event attributes before adding healthStatus
+    - **setup**:
+      - Detect Podman and Kubernetes containers when checking /data persistence
+
+---
+
 ## 0.3.31 - 2026-12-14
 
 - **Dozzle binary:** upgraded from `v11.6.2` → `v11.6.3` (upstream release).
