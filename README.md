@@ -55,6 +55,8 @@ homeassistant-dozzle/
 ├── repository.yaml          # Supervisor repository metadata
 ├── README.md                # This file (overview)
 ├── CHANGELOG.md             # Release notes (mirrored under dozzle/)
+├── update_version.sh        # Version bump, CHANGELOG, tag and push (--dozzle: upstream bump)
+├── auto_dozzle.sh           # Daily automatic Dozzle patch/minor bump (see Maintenance)
 └── dozzle/
     ├── config.yaml          # App manifest (version, Ingress, options)
     ├── Dockerfile
@@ -136,6 +138,21 @@ environment:
 ## Support
 
 Report issues on the [GitHub issue tracker][issue].
+
+## Maintenance
+
+Upstream Dozzle updates are automated by `auto_dozzle.sh`, run daily by cron on the maintainer's machine. It calls `./update_version.sh --dozzle` only when all checks pass:
+
+- clean working tree on `main`, up to date with `origin`;
+- latest Dozzle release is not a pre-release and is at least 48 h old;
+- same major version (v11.x to v11.y); a major bump only sends an e-mail alert;
+- release notes do not mention `breaking` or `deprecat` (otherwise e-mail alert only);
+- `amir20/dozzle:<tag>` is published for amd64 and arm64;
+- a local `docker build` of `dozzle/` succeeds and the binary answers `--version`.
+
+Test without publishing: `./auto_dozzle.sh --dry-run` (simulate an older version with `AUTO_DOZZLE_FAKE_CURRENT=v11.6.2 MIN_AGE_HOURS=0 ./auto_dozzle.sh --dry-run`).
+
+---
 
 ## Contributing
 

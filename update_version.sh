@@ -103,10 +103,18 @@ if [ -f "$DOCKERFILE" ]; then
 fi
 
 # ── Latest Dozzle version from GitHub API ────────────────────────────────────
-DOZZLE_LATEST=""
-if command -v curl >/dev/null 2>&1; then
-  DOZZLE_LATEST=$(curl -sf --max-time 5 \
-    "https://api.github.com/repos/amir20/dozzle/releases/latest" |
+#   gh api first (authenticated quota), curl only if gh is missing.
+#   DOZZLE_TARGET_VERSION (env) pins the target tag (used by auto_dozzle.sh).
+github_api() {
+  if command -v gh >/dev/null 2>&1; then
+    gh api "$1" 2>/dev/null || true
+  elif command -v curl >/dev/null 2>&1; then
+    curl -sf --max-time 8 "https://api.github.com/$1" || true
+  fi
+}
+DOZZLE_LATEST="${DOZZLE_TARGET_VERSION:-}"
+if [ -z "$DOZZLE_LATEST" ]; then
+  DOZZLE_LATEST=$(github_api "repos/amir20/dozzle/releases/latest" |
     grep '"tag_name"' | head -1 |
     sed 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/' 2>/dev/null || true)
 fi
@@ -203,9 +211,8 @@ gen_changelog_entry() {
 
   # Fetch upstream release notes (best effort)
   body=""
-  if command -v curl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
-    body=$(curl -sf --max-time 8 \
-      "https://api.github.com/repos/${DOZZLE_REPO}/releases/tags/${DOZZLE_LATEST}" |
+  if command -v jq >/dev/null 2>&1; then
+    body=$(github_api "repos/${DOZZLE_REPO}/releases/tags/${DOZZLE_LATEST}" |
       jq -r '.body // ""' 2>/dev/null || true)
   fi
 
