@@ -4,7 +4,7 @@
 
 # Global ARGs - must be declared before any FROM to be usable in FROM instructions
 ARG BUILD_FROM=ghcr.io/home-assistant/base:3.23
-ARG DOZZLE_VERSION=v11.6.3
+ARG DOZZLE_VERSION=v11.6.2
 
 FROM amir20/dozzle:${DOZZLE_VERSION} AS dozzle_upstream
 
