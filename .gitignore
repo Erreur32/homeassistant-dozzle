@@ -89,3 +89,4 @@ Aide*
 # Claude Code (configuration locale, non versionnée)
 .claude/
 .claude/settings.local.json
+CLAUDE.md
