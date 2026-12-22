@@ -6,6 +6,36 @@ A copy also lives at the repository root: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
+## 0.3.33 - 2026-12-22
+
+- **Dozzle binary:** upgraded from `v11.6.3` → `v11.6.4` (upstream release).
+  <!-- auto-genere depuis les notes de release GitHub (v11.6.4), a relire/nettoyer -->
+  - **Features:**
+    - **i18n**: Add Swedish (sv) translation
+  - **Bug Fixes:**
+    - Add aliases for more services
+    - Skip free-space readings for file and socket mounts
+    - **agent**:
+      - Resend notification config when an agent reconnects
+    - **deps**:
+      - Update all non-major dependencies
+      - Update all non-major dependencies
+      - Update dependency strip-ansi to v8
+      - Update all non-major dependencies
+    - **docker**:
+      - Connect extra container networks after ContainerCreate
+    - **histogram**:
+      - Count PANIC and spaced JSON levels as errors
+    - **logs**:
+      - Skip extra spaces before logfmt keys
+      - Separate logfmt fields on tabs outside quoted values
+    - **releases**:
+      - Time out the GitHub releases request
+    - **ui**:
+      - Pick the relative time unit before rounding
+
+---
+
 ## 0.3.32 - 2026-12-16
 
 - **No functional change:** same Dozzle binary as 0.3.31 (`v11.6.3`). This release was published by mistake while testing the new automatic update script.
