@@ -37,7 +37,7 @@ jobs:
 
       - name: Find app directories
         id: apps
-        uses: home-assistant/actions/helpers/find-addons@9e9565e68f5a70d874202871f4c4064d23814235 # master 2026-11-04
+        uses: home-assistant/actions/helpers/find-addons@edeabbe599813c3fe3fedaca2291cb63968e4311 # master 2026-11-04
 
       - name: Filter changed apps
         id: filter
@@ -88,7 +88,7 @@ jobs:
 
       - name: Get app information
         id: info
-        uses: home-assistant/actions/helpers/info@9e9565e68f5a70d874202871f4c4064d23814235 # master 2026-11-04
+        uses: home-assistant/actions/helpers/info@edeabbe599813c3fe3fedaca2291cb63968e4311 # master 2026-11-04
         with:
           path: "./${{ env.APP }}"
 
